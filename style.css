@@ -145,7 +145,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
  .mobile-menu-toggle{display:inline-flex}
  .nav-menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:12px 32px 24px;background:var(--header-bg);border-bottom:1px solid var(--line)}
  .nav-open .nav-menu{display:flex}
- .nav-menu a{padding:12px 0;border-bottom:1px solid var(--menu-line,var(--line))}
+ .nav-menu a{display:block;padding:12px 0;border-bottom:1px solid var(--menu-line,var(--line))}
  .nav-call{display:block;margin-top:14px}
  .nav-menu .nav-call a{border:0;padding:14px 20px;display:flex}
 }
