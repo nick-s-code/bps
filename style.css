@@ -27,7 +27,7 @@ p{margin:0 0 1em}
 /* Header */
 .main-header{position:sticky;top:0;z-index:50;background:var(--header-bg);color:var(--header-ink);border-bottom:var(--header-border,0)}
 .header-content{display:flex;align-items:center;gap:28px;min-height:76px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none;font-family:var(--font-brand,var(--font-head));font-weight:700;font-size:1.15rem;margin-right:auto;white-space:nowrap;letter-spacing:var(--brand-tracking,0)}
+.brand{display:flex;flex-shrink:0;min-width:0;align-items:center;gap:12px;text-decoration:none;font-family:var(--font-brand,var(--font-head));font-weight:700;font-size:1.15rem;margin-right:auto;white-space:nowrap;letter-spacing:var(--brand-tracking,0)}
 .brand img{width:44px;height:44px;border-radius:50%;background:#fff;object-fit:contain}
 .nav-menu{display:flex;align-items:center;gap:26px;list-style:none;margin:0;padding:0}
 .nav-menu a{text-decoration:none;font-size:.95rem;font-weight:500;padding:6px 0;border-bottom:2px solid transparent}
@@ -139,7 +139,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .footer-bottom p{margin:0}
 
 @media (max-width:1120px){.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.footer-grid>div:first-child{grid-column:1/-1}}
-@media (max-width:960px){
+/* Header collapses to the menu button well before the title and nav can meet */
+@media (max-width:1180px){
  .header-call{display:none}
  .mobile-menu-toggle{display:inline-flex}
  .nav-menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:12px 32px 24px;background:var(--header-bg);border-bottom:1px solid var(--line)}
@@ -147,6 +148,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
  .nav-menu a{padding:12px 0;border-bottom:1px solid var(--menu-line,var(--line))}
  .nav-call{display:block;margin-top:14px}
  .nav-menu .nav-call a{border:0;padding:14px 20px;display:flex}
+}
+@media (max-width:960px){
  .hero-grid,.split,.about-grid,.contact-layout{grid-template-columns:minmax(0,1fr);gap:40px}
  .reviews{grid-template-columns:minmax(0,1fr)}
  .review-featured{grid-row:auto}
@@ -215,3 +218,4 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .footer .btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}
 .on-dark.main-header .btn-ghost{--ghost-ink:#1b2f55}
 @media (max-width:640px){.brand{font-size:1.05rem}}
+@media (max-width:380px){.brand{font-size:.95rem;gap:6px}.brand img{width:30px;height:30px}}
