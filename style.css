@@ -4,7 +4,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{max-width:100%;height:auto;display:block}
 a{color:inherit}
-.container{max-width:1180px;margin:0 auto;padding:0 32px}
+.container{max-width:73.75rem;margin:0 auto;padding:0 32px}
 .skip-link{position:absolute;left:16px;top:-60px;padding:10px 16px;background:var(--accent);color:var(--accent-ink);z-index:100}
 .skip-link:focus{top:16px}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
@@ -139,8 +139,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .footer-bottom p{margin:0}
 
 @media (max-width:1120px){.footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.footer-grid>div:first-child{grid-column:1/-1}}
-/* Header collapses to the menu button well before the title and nav can meet */
-@media (max-width:1180px){
+/* Header collapses to the menu button well before the title and nav can meet.
+   Sized in em/rem so it still holds when the browser's default font size is larger. */
+@media (max-width:73.75em){
  .header-call{display:none}
  .mobile-menu-toggle{display:inline-flex}
  .nav-menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;gap:0;padding:12px 32px 24px;background:var(--header-bg);border-bottom:1px solid var(--line)}
