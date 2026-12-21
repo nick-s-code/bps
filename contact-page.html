@@ -9,7 +9,16 @@
     <meta property="og:title" content="Contact Us - Brass Plumbing Solutions">
     <meta property="og:description" content="Request a quote or service appointment with Brass Plumbing Solutions.">
     <meta property="og:type" content="website">
-    <title>Request Service - Brass Plumbing Solutions</title>
+    <meta property="og:url" content="https://brassplumbingsolutions.com/contact-page.html">
+    <meta property="og:image" content="https://brassplumbingsolutions.com/images/share.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Brass Plumbing Solutions, plumbing and mechanical contractor in New Jersey">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://brassplumbingsolutions.com/contact-page.html">
+    <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
+    <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+    <title>Request Plumbing Service in New Jersey | Brass Plumbing Solutions</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400..700&family=Public+Sans:wght@400..700&display=swap">
@@ -29,7 +38,7 @@
         <div class="container">
             <div class="header-content">
                 <a class="brand" href="index.html">
-                    <img src="images/logo.png" alt="" width="48" height="48">
+                    <img src="images/logo-small.webp" alt="" width="48" height="48">
                     <span>Brass Plumbing Solutions</span>
                 </a>
                 <button class="mobile-menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -58,7 +67,7 @@
         <section class="page-header on-dark">
             <div class="container">
                 <h1>Request service</h1>
-                <p>Tell us what's going on and we'll follow up promptly to schedule. If water is actively leaking, call us instead.</p>
+                <p>Tell us what's going on and we'll follow up promptly to schedule. If water is actively leaking, <a class="text-link" href="tel:+19088727393">call (908) 872-7393</a> instead.</p>
                 <p class="lang-note">English and Spanish speaking customers are welcome. <span lang="es"><strong>Se habla español.</strong> Puede escribirnos en español.</span></p>
             </div>
         </section>
@@ -68,7 +77,6 @@
                 <div class="form-panel">
                     <h2>Service request</h2>
                     <p>Fields marked * are required.</p>
-                    <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
                     <form id="contactForm" novalidate>
                         <div class="form-grid">
                             <div class="form-group">
@@ -130,6 +138,7 @@
                                 </select>
                             </div>
                             <div class="form-group form-full">
+                                <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
                                 <button type="submit" id="submitButton" class="btn submit-btn">
                                     <span id="spinner" class="spinner" aria-hidden="true"></span>
                                     Send request
@@ -222,46 +231,73 @@
                 formStatus.style.display = 'block';
             }
 
-            function validateFormFields() {
-                const missingFields = [];
-                let invalidEmail = false;
+            function setFieldError(element, message) {
+                const errorId = element.id + 'Error';
+                let error = document.getElementById(errorId);
 
-                requiredFields.forEach(function (fieldName) {
-                    const element = document.getElementById(fieldName);
-                    const value = element ? element.value.trim() : '';
-
-                    if (!value) {
-                        missingFields.push(fieldName);
-                        return;
+                if (!message) {
+                    if (error) {
+                        error.remove();
                     }
-
-                    if (fieldName === 'email') {
-                        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                        if (!emailPattern.test(value)) {
-                            invalidEmail = true;
-                        }
-                    }
-                });
-
-                if (missingFields.length > 0) {
-                    const labels = missingFields
-                        .map(function (fieldName) {
-                            const label = document.querySelector('label[for="' + fieldName + '"]');
-                            return label ? label.textContent.replace('*', '').trim() : fieldName;
-                        })
-                        .join(', ');
-
-                    showStatus('Please complete the required fields: ' + labels + '.', 'error');
-                    return false;
+                    element.removeAttribute('aria-invalid');
+                    element.removeAttribute('aria-describedby');
+                    return;
                 }
 
-                if (invalidEmail) {
-                    showStatus('Please enter a valid email address.', 'error');
+                if (!error) {
+                    error = document.createElement('p');
+                    error.id = errorId;
+                    error.className = 'field-error';
+                    element.insertAdjacentElement('afterend', error);
+                }
+                error.textContent = message;
+                element.setAttribute('aria-invalid', 'true');
+                element.setAttribute('aria-describedby', errorId);
+            }
+
+            function getFieldError(element) {
+                const value = element.value.trim();
+
+                if (!value) {
+                    return element.tagName === 'SELECT' ? 'Please choose an option.' : 'Please fill this in.';
+                }
+                if (element.id === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) {
+                    return 'Please enter a valid email address.';
+                }
+                if (element.id === 'phone' && value.replace(/\D/g, '').length < 10) {
+                    return 'Please enter a phone number with area code.';
+                }
+                return '';
+            }
+
+            function validateFormFields() {
+                const invalidFields = requiredFields
+                    .map(function (fieldName) {
+                        return document.getElementById(fieldName);
+                    })
+                    .filter(function (element) {
+                        const message = getFieldError(element);
+                        setFieldError(element, message);
+                        return message;
+                    });
+
+                if (invalidFields.length > 0) {
+                    showStatus('Please check the highlighted fields above.', 'error');
+                    invalidFields[0].focus();
                     return false;
                 }
 
                 return true;
             }
+
+            requiredFields.forEach(function (fieldName) {
+                const element = document.getElementById(fieldName);
+                element.addEventListener('input', function () {
+                    if (element.hasAttribute('aria-invalid')) {
+                        setFieldError(element, getFieldError(element));
+                    }
+                });
+            });
 
             form.addEventListener('submit', function (event) {
                 event.preventDefault();
@@ -274,7 +310,7 @@
 
                 spinner.style.display = 'inline-block';
                 submitButton.disabled = true;
-                formStatus.className = 'form-status';
+                formStatus.style.display = 'none';
 
                 if (typeof grecaptcha === 'undefined') {
                     showStatus('Security verification is unavailable right now. Please call us directly at (908) 872-7393.', 'error');
@@ -306,6 +342,9 @@
                                 },
                                 body: JSON.stringify(formData)
                             })
+                                .catch(function () {
+                                    throw new Error('We could not send your request. Please check your connection and try again, or call us at (908) 872-7393.');
+                                })
                                 .then(async function (response) {
                                     const text = await response.text();
                                     let parsedResponse = {};
@@ -329,7 +368,7 @@
                         })
                         .catch(function (error) {
                             console.error('Error:', error);
-                            showStatus(error.message || 'Sorry, there was a problem submitting your request. Please try again or call us directly.', 'error');
+                            showStatus((error && error.message) || 'Sorry, there was a problem submitting your request. Please try again or call us at (908) 872-7393.', 'error');
                         })
                         .then(function () {
                             spinner.style.display = 'none';
