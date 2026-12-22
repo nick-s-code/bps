@@ -237,3 +237,4 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
  .has-call-bar .footer{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
 }
 @media (min-width:47.51em) and (max-width:73.75em){.nav-call{display:none}}
+.license-line{flex-basis:100%}
